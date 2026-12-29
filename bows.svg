@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="672" viewBox="0 0 432 672">
+<defs>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".68"/></filter>
+<g id="bow" fill="none" stroke="#eab1c9" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)" opacity=".68">
+<path stroke-width="4.4" d="M0 0C-9-15-22-18-21-10S-10 0 0 0C12-18 25-17 20-8Q16-1 0 0Q-9 14-17 12M0 0Q9 12 23 9"/>
+<path stroke-width="1.4" d="M-18 14Q-9 17 1-1C-12-18-25-19-23-9Q-20 3 1-1C13-21 26-17 22-8Q18 1-1 1Q11 14 24 11"/>
+</g></defs>
+<use href="#bow" x="64" y="36"/><use href="#bow" x="377" y="149"/><use href="#bow" x="187" y="283"/><use href="#bow" x="34" y="446"/><use href="#bow" x="312" y="537"/>
+</svg>

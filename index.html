@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9edf2">
+<meta name="description" content="プロフィール。好きなものや活動、ご縁について。">
+<title>♡ Profile</title>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/sant-joan-despi">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{--pink:#e5b2c8;--deep:#9d617c;--muted:#9c788b;--ink:#654f5e;--edge:#ccbdc7;--paper:#fffdfd;--title:'Sant Joan Despi','DotGothic16',ui-monospace,monospace;--body:'Sant Joan Despi','DotGothic16','Hiragino Sans','Yu Gothic',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,#fff 8%,#fff7fa88 60%,transparent 80%),radial-gradient(circle,#e9c3d3 1.4px,transparent 1.7px) 0 0/20px 20px,#fffafb;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8}
+button,a{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px dashed #b36d93;outline-offset:4px}a{color:var(--deep);text-decoration:none}a:hover{text-decoration:underline}button:disabled{cursor:default}
+.desktop{width:min(860px,calc(100% - 36px));margin:76px auto 42px;position:relative}
+.desktop:before,.desktop:after{position:absolute;content:"✧";font:38px Georgia,serif;color:#c0b6c6;text-shadow:1px 1px white,0 0 12px #d69ab433;pointer-events:none;z-index:-1}.desktop:before{left:-24px;top:45px}.desktop:after{right:-17px;bottom:112px}
+.window{border:1px solid #aba0ac;background:linear-gradient(120deg,#fefeff,#cbc8d0 12%,#fff 25%,#b9b5c1 45%,#f8f6fa 58%,#c7c2ce 79%,#fff 90%);padding:5px;border-radius:13px;box-shadow:0 15px 45px #98698422,0 5px 0 #e9dce6, inset 0 0 0 2px #fff9;overflow:hidden}
+.chrome{border:1px solid #b5aab8;border-radius:8px;overflow:hidden;background:var(--paper)}
+.titlebar,.footbar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#fff 0%,#f6f2f7 40%,#e2dce5 48%,#f7f3f7 100%);padding:7px 10px;gap:8px;color:#866c80}
+.titlebar{height:40px;border-bottom:1px solid #c4b8c5;font:18px var(--title);letter-spacing:1px}
+.titlebar .title-left{display:flex;align-items:center;gap:9px}.win-icon{display:grid;place-items:center;background:linear-gradient(#fff,#eac8d8);border:1px solid #cfafc3;border-radius:4px;width:24px;height:24px;color:#ba7198;font:16px Georgia,sans-serif;text-shadow:0 1px white}
+.controls{display:flex;gap:4px}.ctrl{display:grid;place-items:center;width:26px;height:23px;padding:0;border:1px solid #b5aab9;border-radius:4px;background:linear-gradient(#fff,#e4dfe6);box-shadow:inset 0 0 0 1px #fff9;color:#9b8b9c;font:15px Arial,sans-serif}.ctrl:last-child{background:linear-gradient(#fff4f9,#eac1d5);color:#b16d8c;border-color:#d2abbf}.ctrl:hover{background:#fff}
+.address{display:flex;gap:9px;align-items:center;padding:9px 12px;background:#fef9fc;border-bottom:1px solid #ebe1e8}
+.address .navigation{display:flex;gap:4px}.navigation button{width:27px;height:25px;font:20px/1 Georgia;border:1px solid #decdd7;border-radius:5px;background:linear-gradient(white,#f4e6ef);color:#aa8c9f}.navigation button:disabled{opacity:.42}
+.address-label{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:1;min-width:0;border:1px solid #e3d2dd;border-radius:13px;box-shadow:inset 0 1px 4px #d8cbd644;background:#fff;padding:3px 12px;color:#a48c9c;font:14px var(--title);letter-spacing:.7px;white-space:nowrap}
+#location{overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;align-items:end;gap:4px;padding:7px 10px 0;background:#fff9fc;border-bottom:1px solid #d8b2c6}
+.tab{flex:1;min-width:0;padding:11px 4px 9px;font:16px var(--title);text-align:center;white-space:nowrap;border:1px solid #dec1d0;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(#fff 3%,#f5dfe9 95%);color:#a77b91;position:relative}
+.tab[aria-selected=true]{background:#fff;color:#935c77;box-shadow:inset 0 3px #f1bed3;z-index:1}.tab[aria-selected=true]:after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:3px;background:#fff}
+.content{display:grid;grid-template-columns:234px minmax(0,1fr);min-height:445px;background:#fff}
+.sidebar{position:relative;padding:20px 15px;background:radial-gradient(circle,#f2d5e2 1px,transparent 1.2px) 0 0/13px 13px,#fff9fc;border-right:1px dashed #e7c9d9;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.profile-card{position:relative;width:100%;border:1px solid #dfbdce;border-radius:7px;box-shadow:0 3px 0 #f4e2eb;background:linear-gradient(#fff,#fffbfd);text-align:center;padding:19px 12px 15px}
+.heart-emblem{width:105px;height:105px;margin:0 auto;position:relative;border:1px solid #cdc0ca;border-radius:50%;background:radial-gradient(ellipse at 30% 25%,white 0%,#ffeef6 37%,#efc4d8 80%);box-shadow:0 0 0 3px #fff,0 0 0 4px #e7c5d5,inset 0 0 0 7px #fff9;display:grid;place-items:center}
+.heart-emblem:before{content:"";position:absolute;inset:4px;border:3px dotted #fff;filter:drop-shadow(0 1px #bcacb9);border-radius:50%;pointer-events:none}
+.heart-emblem span{font:78px/1 Arial,sans-serif;display:block;background:linear-gradient(145deg,#9c96a3 5%,#fff 24%,#c7c2cf 38%,#edeaf1 48%,#a49fad 59%,#fcfbff 77%,#beb8c5 89%);color:transparent;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0px 2px 1px #b098ac88);position:relative;top:1px}
+.sparkle{font:25px Georgia;color:white;text-shadow:0 0 3px #c299ae;position:absolute;left:4px;top:10px}.sparkle.two{font-size:20px;top:auto;left:auto;right:3px;bottom:8px}
+h1{font:clamp(38px,5vw,56px)/1.14 var(--title);letter-spacing:1px;color:#bd7d9b;margin:13px 0 0;text-shadow:0 2px #f8dfeb}
+.kana{font-size:14px;letter-spacing:4px;margin:0;color:#99788c}
+.petite{font:14px var(--title);color:#9e8294;letter-spacing:1px;margin:8px 0 4px}
+.profile-meta{margin-top:13px;padding-top:11px;border-top:1px dashed #e9cddc;font-size:13px;line-height:1.9;color:#8c7182}
+.side-links{display:flex;gap:6px;width:100%;margin-top:16px}
+.side-links a{flex:1;text-align:center;border-radius:6px;background:linear-gradient(#fff,#f5e0eb);border:1px solid #e1c5d4;font:14px var(--title);padding:6px 3px}
+.panel{padding:28px 28px 24px;animation:fade-in .23s ease}
+@keyframes fade-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}[hidden]{display:none!important}
+h2{font:30px/1.25 var(--title);font-weight:400;color:#bd7d9b;letter-spacing:.9px;margin:0 0 5px}h3{font-size:16px;font-weight:400;color:var(--deep);margin:0 0 5px}.sub{font-size:13px;color:#9f8294;margin:0 0 13px;letter-spacing:1px}
+.heartline{display:flex;align-items:center;gap:10px;font:17px Georgia;color:#d993b4;margin:14px 0}.heartline:before,.heartline:after{content:"";height:1px;background:repeating-linear-gradient(90deg,#dab7c9 0 4px,transparent 4px 7px);flex:1}
+p{margin:9px 0;word-break:normal;overflow-wrap:anywhere}
+.intro{margin-top:16px}.pink{color:#ae6487}.small{font-size:14px;color:#94798b;line-height:1.85}
+.info{margin:16px 0 0;border:1px solid #e4cbd9;border-radius:7px;overflow:hidden;background:#fffafc}
+.info .row{display:grid;grid-template-columns:95px 1fr;border-bottom:1px dashed #ecd6e1;gap:10px;padding:9px 13px;align-items:center;font-size:14px}.info .row:last-child{border-bottom:0}.info .row dt{font:15px var(--title);color:#b47c98}.info .row dd{margin:0}
+.box{padding:13px 15px;border:1px solid #e6cfdb;background:#fffafd;border-radius:7px;margin:11px 0}
+.box p{font-size:15px}.section-label{font:16px var(--title);color:#b77b99;margin:0 0 7px;letter-spacing:.5px}
+.mainlove{padding:15px 15px;border:1px solid #e4c5d6;background:linear-gradient(120deg,#fff,#fff3f9);border-radius:7px}
+.mainlove h3{font-size:21px;color:#ae6286;letter-spacing:1px;margin:0 0 5px}.mainlove .english{font:17px var(--title);color:#b97c9a}
+.mainlove p{font-size:15px}
+#imas{container-type:inline-size;margin-top:20px}
+#imas h3{display:flex;align-items:center;gap:10px;font:19px var(--title);color:#9f5e7e;margin:0 0 7px}
+#imas h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#e9c5d5,transparent)}
+.idols{display:flex;flex-direction:column}
+.idol{display:flex;align-items:baseline;gap:8px;padding:9px 0;line-height:1.55}
+.idol:before{content:"♡";color:#ce86a7;font:16px Georgia;align-self:center}
+.idol:after{content:"";flex:1;min-width:8px;align-self:center;background:radial-gradient(circle,#dbb9cb 1px,transparent 1.3px) center/6px 4px;height:4px}
+.idol b{font-size:16px;font-weight:400;color:#924e70}
+.idol .small{order:2;font-size:14px;color:#806979}
+.idol b,.idol .small{overflow-wrap:anywhere;text-wrap:balance}
+#imas p{white-space:pre-wrap;text-wrap:wrap;line-break:auto;word-break:normal;overflow-wrap:anywhere;margin:12px 0 0;color:#836779;line-height:1.85}
+@container (max-width:345px){
+.idol{display:grid;grid-template-columns:16px minmax(0,1fr);gap:1px 9px;padding:8px 0}
+.idol:not(:last-child){border-bottom:1px dotted #eed7e3}
+.idol:before{grid-column:1;grid-row:1}
+.idol:after{display:none}
+.idol .small,.idol b{grid-column:2}
+.idol b{letter-spacing:.035em}
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 13px}.chip{border:1px solid #e8cfdb;border-radius:4px;background:#fffbfd;padding:3px 8px;font-size:13px;color:#967186}
+ul{margin:6px 0;padding:0 0 0 21px}li{margin:4px 0}li::marker{color:#cd8cac}
+.links{display:grid;gap:9px}.link{display:flex;justify-content:space-between;align-items:center;border:1px solid #e1c1d1;border-radius:6px;background:linear-gradient(#ffffff,#fcf1f7);padding:10px 13px;gap:9px}.link strong{display:block;font-size:16px;font-weight:400;color:#9f6683}.link small{font-size:13px;color:#9f8292}.link em{font:21px Georgia;flex:none;color:#c482a2}
+.footbar{border-top:1px solid #d6c6d3;font:13px var(--title);letter-spacing:.6px;min-height:32px}
+.status{display:flex;gap:7px;align-items:center}.status:before{content:"♡";font:16px Georgia;color:#cd82a4}.footbar .page-count{color:#a88a9e}
+.credit{text-align:center;margin-top:18px;color:#b48ba2;font:15px var(--title);letter-spacing:1px}
+.compact .body-wrapper{display:none}.expanded{width:min(1060px,calc(100% - 36px))}.open-button{border:1px solid #c7a8bd;background:linear-gradient(white,#f5dee9);box-shadow:0 5px 16px #b08b9d40;border-radius:8px;font:21px var(--title);padding:17px 26px;color:#a26786;margin:32px auto}
+@media(max-width:650px){.desktop,.desktop.expanded{width:calc(100% - 24px);margin:64px auto 27px}.content{display:block;min-height:0}.sidebar{padding:13px;border:0;border-bottom:1px dashed #e7c9d9}.profile-card{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:12px;padding:12px;text-align:left}.heart-emblem{width:70px;height:70px;grid-row:1/3;grid-column:1}.heart-emblem span{font-size:54px}.sparkle{font-size:16px}.sparkle.two{font-size:14px}.identity{grid-column:2;grid-row:1}.profile-meta{grid-column:2;grid-row:2;font-size:12px;margin:4px 0 0;padding:4px 0 0}.profile-meta br{display:none}h1{font-size:40px;margin:0}.kana{font-size:13px;letter-spacing:3px;display:inline-block}.petite{display:none}.side-links{display:none}.panel{padding:19px 16px 20px;min-height:310px}.tab{font-size:14px;padding:10px 1px}.tab[data-page=before]{flex:1.3;font-size:13px}.tabs{gap:3px;padding-inline:6px}.address{padding:7px 8px}.address-label{font-size:12px}.titlebar{font-size:16px}.footbar{font-size:11px}h2{font-size:27px}.mainlove p,.box p{font-size:14px}.info .row{grid-template-columns:80px 1fr;gap:5px;padding:8px 8px}.info .row dt{font-size:13px}.desktop:before,.desktop:after{display:none}}
+@media(max-width:350px){.desktop,.desktop.expanded{width:calc(100% - 14px)}.tab{font-size:12px}.tab[data-page=before]{font-size:11px}.panel{padding-inline:12px}.address .navigation{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+body{background:url("bows.svg") 0 0/432px 672px fixed,linear-gradient(#cfcbd055 1px,transparent 1px) 9px 8px/28px 28px fixed,linear-gradient(90deg,#cfcbd055 1px,transparent 1px) 9px 8px/28px 28px fixed,#fffefe}
+.desktop{margin:64px auto 42px}.win-icon{padding:0;width:29px;height:27px;cursor:pointer}.win-icon:hover,.win-icon[aria-current=page]{background:linear-gradient(#fff,#efbed6);color:#a24b75}
+.sidebar{background:#fff9fc}.tabs{display:grid;grid-template-columns:1.45fr 1.24fr .88fr 1fr .65fr}.tab,.tab[data-page=before]{font-size:clamp(12px,3.4vw,16px);width:100%}
+#home{text-align:center;align-self:center}#home h2{font-size:clamp(28px,5vw,38px)}#home .links{text-align:left;margin-top:24px}
+#ff p{line-height:2.1}.profile-meta br{display:block}
+@media(max-width:650px){body{display:block;padding:1px 0;background-attachment:scroll}.desktop{width:calc(100% - 32px);margin:72px auto 45px}.tabs{padding-inline:4px;gap:2px}.tab,.tab[data-page=before]{font-size:clamp(10px,3.25vw,15px)}.panel{padding-inline:14px}.desktop.expanded{width:calc(100% - 6px)}.open-button{display:block}}
+ .profile-meta,.panel p,.panel dd,.panel li,.panel .small,.panel .chip,.panel strong{white-space:pre-line;overflow-wrap:anywhere}
+.profile-meta{grid-row:1/3;align-self:center;border:0;padding:0}.desktop{margin-block:55px}.sidebar{gap:0}
+#edit,.actions button{background:linear-gradient(white,#fae6ef);color:#864966;border:1px solid #dfbfd0;border-radius:6px;font:14px var(--body);padding:5px 12px}
+#edit{padding:2px 10px}.address-label{padding-right:4px}
+dialog{width:min(94vw,540px);padding:0;border:1px solid #c9afbd;border-radius:14px;color:var(--ink);background:#fffafd;box-shadow:0 18px 65px #66425640}
+dialog::backdrop{background:#48384255}form{display:flex;flex-direction:column;max-height:85dvh}
+.fields{overflow:auto;padding:0 17px 16px;overscroll-behavior:contain}
+dialog header{padding:12px 17px;background:#f9e8f1}
+dialog label{display:block;font-size:14px;margin:12px 0 2px}
+textarea,input{display:block;background:white;border:1px solid #decbd6;border-radius:6px;width:100%;padding:8px;color:#5a4651;font:16px/1.5 sans-serif;resize:vertical}
+.actions{padding:10px 14px;display:flex;justify-content:flex-end;gap:8px;align-items:center;border-top:1px solid #ebd3df}
+.actions button{padding:8px 16px;white-space:nowrap}.actions button:last-child{background:#975976;color:white}
+#message{font-size:13px;color:#8a3457}#notice{font-size:14px;text-align:center}
+[hidden]{display:none!important}.panel .link>div{min-width:0}.link small{overflow-wrap:anywhere}
+.content{display:block;min-height:0}.desktop{max-width:620px}.desktop.expanded{max-width:800px}.sidebar{padding:0;border:none;border-bottom:1px solid #efd6e1;overflow:hidden}.sidebar img,#sample{display:block;width:100%;aspect-ratio:2.45;object-fit:cover;object-position:50% 14%}
+#home{padding:0;min-height:0}#enter{border:0;background:white;width:100%;display:grid;place-content:center;gap:12px;padding:44px 10px;color:#af708e;font:34px var(--title)}#enter small{font-size:15px;color:#987987}#enter:hover{background:#fffbfd}.landing .content{cursor:pointer}#sample{border-radius:6px;margin:10px 0}.panel{min-height:0}#fields button{border:1px solid #e3bdcf;background:white;border-radius:5px;padding:6px 12px}
+#attention ul{container-type:inline-size;padding-left:1em}#attention li{font-size:14px;font-size:clamp(.55rem,4.32cqi,.875rem);letter-spacing:-.02em;line-height:1.9}
+@media(max-width:420px){#attention .box:has(ul){padding-inline:9px;margin-inline:-5px}#attention ul{padding-left:14px}}
+
+.content .panel:not(#home){text-align:center;padding:24px clamp(14px,4vw,28px) 28px}
+.content .panel .sub{font-size:14px;color:#826577;margin:8px 0 0}
+#about .interests{font-size:14px;color:#a46683;margin:2px auto 0}
+.content .heartline{max-width:390px;margin:16px auto}
+.letter{font-size:clamp(13px,3.55vw,16px);line-height:2.05;text-wrap:pretty}
+.letter p{margin:0;text-wrap:balance}
+#ff>h3{margin:19px 0 10px;font-size:14px;letter-spacing:.03em}
+#roster{display:flex;flex-wrap:wrap;justify-content:center;column-gap:0;row-gap:4px;font-size:clamp(12px,3.3vw,15px);line-height:1.9;margin:0 auto;max-width:490px}
+#roster span{padding:0 .65em;position:relative;overflow-wrap:anywhere}
+#roster span:before{content:"";position:absolute;top:45%;left:0;width:4px;height:4px;background:#e1afc6;transform:rotate(45deg)}
+#thanks h3{font:24px var(--title);color:#b77092;margin:0}
+#thanks p{font-size:14px;text-wrap:balance;margin:7px 0}
+#thanks .friends{font-size:16px;white-space:pre-wrap}
+
+.content .panel>p:not(#roster),.mainlove p,.box p{max-width:30em;margin-inline:auto;text-wrap:balance}
+.content .chips{justify-content:center;max-width:460px;margin-inline:auto}
+#attention .box,#love .mainlove{border:0;background:none;padding:0;margin:0}
+#attention ul{list-style:none;padding:0;margin:9px 0 14px}
+#attention li{font-size:clamp(.6rem,4.28cqi,.9rem);text-align:center;text-wrap:balance}
+#attention>p,.mainlove p:not(.small),#other>p:not(.small){font-size:clamp(13px,3.55vw,16px);line-height:2}
+#attention .box p{font-size:clamp(12px,3.28vw,14px)}
+#imas h3,.content .section-label,.mainlove .english{display:block;font:19px var(--title);color:#ad6889;letter-spacing:.5px;margin:0 0 10px}
+#imas h3:after,#imas .idol:before,#imas .idol:after{display:none}
+#imas .idols{max-width:340px;margin:auto}
+#imas .idol{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0}
+#imas .idol:not(:last-child){border-bottom:1px dotted #eed7e3}
+#imas .idol b{letter-spacing:.035em}
+#love .mainlove h3{font-size:18px}
+ .listEditor{min-width:0;margin:15px 0;padding:12px;border:1px solid #e8c9d8;border-radius:12px;background:white}
+.listEditor legend{font:19px var(--title);padding:0 6px;color:#aa6686}
+.switch{display:flex;gap:4px;background:#f8eff4;border-radius:10px;padding:4px}
+#fields .switch button{flex:1;padding:7px 0;background:none;border:1px solid transparent;color:#80566a}
+#fields .switch button[aria-pressed=true]{background:white;border-color:#dfa8c2;box-shadow:0 2px 4px #c78aa133;color:#953a64}
+.listEditor label span{display:block;font-size:13px;margin-bottom:6px}
+.example{margin-top:14px;border-top:1px dashed #eccedc;padding-top:8px}
+.example .chips{justify-content:center;margin-bottom:0}
+.chip{max-width:100%;overflow-wrap:anywhere}
+.freeText{white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;color:#805e72;line-height:2;margin:10px auto;font-size:14px;max-width:460px}
+ .customSize :is(p,li,.sub,.chip,.freeText,.idol b,.idol .small,#enter small){font-size:var(--copySize)!important;overflow-wrap:anywhere}
+.sizeSample{line-height:1.8;text-align:center;color:#80566a;margin:8px 0 12px;overflow-wrap:anywhere;white-space:pre-line}
+.listEditor input[type=range]{accent-color:#b76c90;padding:0;height:32px;margin:0}
+ .phrase{display:inline-block;vertical-align:baseline;max-width:100%;white-space:pre-wrap;line-break:strict;overflow-wrap:anywhere}
+.panel :is(p,li,.sub,.idol b,.idol .small,.freeText),.example .freeText{line-break:strict;text-wrap:balance}
+.panel :is(h2,h3,.english,.chip),#roster span{line-break:strict;text-wrap:balance;max-width:100%;overflow-wrap:anywhere}
+#other p[data-music],#other .freeText[data-music]{max-width:100%;line-height:1.85;white-space:pre-line}
+#other p[data-music],#other .freeText[data-music],.example .freeText[data-music]{white-space:pre-wrap;text-wrap:wrap;line-break:auto;overflow-wrap:anywhere}
+#love .faithLines{white-space:pre-wrap;text-wrap:wrap;line-height:1.65;letter-spacing:normal;text-align:center}
+#love .faithLines span,#other p[data-fit] span{font-size:var(--music-size,inherit)}
+#love .mainlove [data-manual],#about [data-manual],.sizeSample[data-manual]{white-space:pre-wrap;text-wrap:wrap;line-break:auto;word-break:normal;overflow-wrap:anywhere}
+.footbar{justify-content:flex-end;white-space:nowrap}
+:is(#oshi,#each){max-width:360px;margin:18px auto 0;text-align:left;font-size:14px;color:#805e72;overflow-wrap:anywhere}
+.customSize :is(#oshi,#each){font-size:var(--copySize)}
+:is(#oshi,#each) summary,.treeEdit summary{list-style:none;cursor:pointer;padding:11px 28px;position:relative;line-height:1.55}
+:is(#oshi,#each) summary::-webkit-details-marker,.treeEdit summary::-webkit-details-marker{display:none}
+:is(#oshi,#each)>summary{background:linear-gradient(white,#fff1f7);border:1px solid #e6c6d6;border-radius:9px;font:15px var(--body);padding-left:12px;color:#a15f7e}
+:is(#oshi,#each) summary:after,.treeEdit summary:after{content:"＋";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#b87b97;font:15px sans-serif}
+:is(#oshi,#each)[open]>summary:after,.treeEdit details[open]>summary:after{content:"−"}
+:is(#branches,#pairs){list-style:none;padding:0;margin:10px 4px;text-align:left}
+:is(#branches,#pairs) li{text-align:left;text-wrap:wrap;white-space:pre-wrap;line-height:1.8;position:relative;padding-left:1.25em;margin:4px 0}
+:is(#branches,#pairs) li::before{content:"♥︎";position:absolute;left:0;color:#cb85a3;font-family:serif}
+.treeEdit details{border-bottom:1px dotted #dfbfd0;margin-bottom:8px;padding-bottom:5px}
+.treeEdit summary{padding-left:2px;overflow-wrap:anywhere}
+.treeEdit button{padding:8px 12px;color:#975976;background:#fff6fa;border:1px solid #edcfdf;border-radius:7px;margin:6px 4px 4px 0}
+.treeEdit button:disabled{opacity:.4}
+.treeEdit>button{width:100%}
+#oshiNote{border-top:1px dotted #e8c9d8;padding-top:10px;text-align:left;overflow-wrap:anywhere}
+#oshiNote,#each .note{white-space:pre-wrap;line-height:1.8;margin:12px 4px;font-size:.93em;color:#886779}
+#each .note:first-of-type{padding-bottom:10px;border-bottom:1px dotted #e8c9d8}
+#each .note:last-child{border-top:1px dotted #e8c9d8;padding-top:10px}
+#zipBox{padding:10px 15px;background:#fff7fb;border-bottom:1px solid #eed5e2;font:12px/1.5 var(--body);color:#856475}
+#exportZip{border:1px solid #dcb3c6;border-radius:8px;background:linear-gradient(#fff,#f9e3ee);font:14px var(--body);color:#884569;width:100%;padding:9px;margin-bottom:5px}
+#zipLink{color:#944369;text-decoration:underline;padding-left:4px}
+#editorForm{overflow:auto}
+#fields{flex:1 1 auto;min-height:80px}
+#love .mainlove p[data-manual]:not(.small)+p[data-manual]{margin-top:1.5em}
+#startup{display:none}
+@media (prefers-reduced-motion:no-preference){
+ #startup{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:9px;background:#fffefe url("bows.svg") 0 0/432px 672px;color:#ac6f8b;font:17px/1.3 var(--title);letter-spacing:1px;animation:curtain 1.23s ease forwards}
+ #startup svg{width:88px;height:54px;overflow:visible}
+ .pixelLove{transform-origin:44px 27px;animation:beat .56s ease-in-out 2;filter:drop-shadow(0 3px 1px #c59aac42)}
+ .glint{transform-box:fill-box;transform-origin:center;animation:twinkle .58s ease-in-out alternate 2}
+ .glint:last-child{animation-delay:-.32s}
+ .meter{width:144px;height:12px;border-radius:4px;padding:2px;border:1px solid #baadbc;background:#fff;box-shadow:inset 0 1px 2px #cec6d1,0 1px white}
+ .meter:before{content:"";display:block;height:100%;background:repeating-linear-gradient(90deg,transparent 0 9.5px,white 9.5px 11.5px),linear-gradient(#fbdde9,#e29dbb);animation:fillMeter .82s steps(12) .06s both}
+ .panel{animation:pageIn .32s cubic-bezier(.18,.75,.28,1)}
+ :is(#oshi,#each)[open]>:not(summary){animation:pageIn .28s ease-out}
+ .tab[aria-selected=true],.win-icon[aria-current=page]{animation:pressIn .32s ease-out}
+ #enter small{animation:hintPulse 2.4s ease-in-out infinite}
+ .desktop:before,.desktop:after{animation:twinkle 2.5s ease-in-out alternate infinite}
+ .desktop:after{animation-delay:-1.6s}
+ .tab,.ctrl,.win-icon{transition:transform .13s}
+ .tab:active,.ctrl:active,.win-icon:active{transform:scale(.94)}
+}
+@keyframes curtain{0%,76%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes fillMeter{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes twinkle{from{opacity:.35;transform:scale(.68)}to{opacity:1;transform:scale(1.08)}}
+@keyframes beat{0%,100%{transform:scale(1)}40%{transform:scale(1.12) translateY(-2px)}70%{transform:scale(.97)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes pressIn{0%{transform:scale(.95)}55%{transform:scale(1.035)}100%{transform:none}}
+@keyframes hintPulse{50%{transform:translateY(-2px);color:#bd7297}}
+@media print{#startup{display:none}}
+#savedZip,#zipLink,#shareZip{display:inline-block;font:14px var(--body);padding:8px 4px;color:#884569;text-decoration:underline}
+#shareZip{border:1px solid #dbadbf;background:#fff;border-radius:6px;text-decoration:none;padding:8px;margin:4px 6px 0 0}
+</style>
+</head>
+<body>
+<div id="startup" aria-hidden="true">
+<svg viewBox="0 0 88 54" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="icing" x2="0" y2="1"><stop stop-color="#fff9fc"/><stop offset=".48" stop-color="#f7c9de"/><stop offset="1" stop-color="#d98baa"/></linearGradient></defs>
+<g class="pixelLove">
+<path fill="url(#icing)" stroke="#b97897" stroke-width="2" d="M24 16h4v-5h12v5h8v-5h12v5h4v12h-4v4h-4v4h-4v4h-4v4h-8v-4h-4v-4h-4v-4h-4v-4h-4Z"/>
+<path fill="white" d="M29 19h4v-4h5v4h-5v5h-4zM52 15h5v4h-5z"/>
+</g>
+<path class="glint" fill="#b2a9bb" d="M10 5Q11 15 18 16Q11 17 10 27Q9 17 2 16Q9 15 10 5"/>
+<path class="glint" fill="#e39aba" d="M76 26Q77 35 84 36Q77 37 76 46Q75 37 68 36Q75 35 76 26"/>
+</svg>
+<span>Loading...</span><div class="meter"></div>
+</div>
+
+<div class="desktop" id="desktop">
+<div id="notice" role="status"></div><div class="window" id="window">
+<div class="chrome">
+<header class="titlebar"><div class="title-left"><button class="win-icon" id="goHome" title="Home" aria-label="ホームに戻る" data-jump="home">♡</button></div><div class="controls"><button class="ctrl" id="min" aria-label="最小化">−</button><button class="ctrl" id="max" aria-label="ウィンドウの拡大">□</button><button class="ctrl" id="close" aria-label="閉じる">×</button></div></header>
+<div class="body-wrapper">
+<div class="address"><div class="navigation"><button id="back" aria-label="前のタブ">‹</button><button id="next" aria-label="次のタブ">›</button></div><div class="address-label"><span id="location">♡ / home</span></div></div>
+<nav class="tabs" role="tablist" aria-label="プロフィールのページ">
+<button class="tab" role="tab" aria-selected="false" aria-controls="attention" id="tab-attention" data-page="attention">Attention</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="about" id="tab-about" data-page="about">about me</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="love" id="tab-love" data-page="love">love</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="other" id="tab-other" data-page="other">other</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="ff" id="tab-ff" data-page="ff">ff</button>
+</nav>
+<main class="content">
+<aside class="sidebar"><img id="portrait" alt="フェイスのイラスト" src="banner.jpg"></aside>
+<section class="panel" id="about" hidden role="tabpanel" aria-labelledby="tab-about">
+<h2 data-manual data-field="about-0">About me</h2>
+<div class="sub" data-manual data-field="about-4" data-label="基本プロフィール">o20 / 社会人 / 関東</div>
+<p class="interests" data-manual data-field="about-5" data-label="趣味">夢女子 / イラスト / グッズ収集</p>
+<div class="heartline">♡</div>
+<div class="letter">
+<p data-manual data-field="about-6" data-label="金銭面">趣味に関する金銭面は自立済です。</p>
+<p data-manual data-field="about-2" data-label="自己紹介">エリオスという作品そのものが大好きです。</p>
+<p data-manual data-field="about-3" data-label="好きなこと">絵を描いたり、夢創作をしたりしています。
+好きな曲を聴いてはイメソンを探しがちです。</p>
+<p data-manual data-field="about-8" data-label="ひとこと">好きな子のお話、たくさん聞かせてください♡</p>
+</div>
+</section>
+<section class="panel" id="love" role="tabpanel" aria-labelledby="tab-love" hidden>
+<h2>My love</h2><div class="sub">愛しているひと</div>
+<div class="heartline" aria-hidden="true">♡</div>
+<div class="mainlove">
+<div class="english">Faith Beams ♡</div><h3>フェイス・ビームス</h3>
+<p class="small" data-manual>エリオスライジングヒーローズ</p>
+<p data-manual data-label="フェイスへの気持ち（改行自由）">外見も内面も、劣等感に悩まされてもなお向き合うことから逃げない彼の真っ直ぐさも、Faithという名の通り強い信念を持つ彼のことが大好きです。</p>
+<p data-manual data-label="メッセージ（改行自由）">彼は私にとって、唯一無二の特別な存在です。</p>
+</div>
+</section>
+<section class="panel" id="other" role="tabpanel" aria-labelledby="tab-other" hidden>
+<h2>Favorite things</h2><div class="sub">好きなもの・お話できるジャンル</div>
+<div class="heartline" aria-hidden="true">♡</div>
+<div id="imas">
+<h3>THE IDOLM@STER</h3>
+<div class="idols"><div class="idol"><b>一ノ瀬志希</b><div class="small">シンデレラガールズ</div></div><div class="idol"><b>賀陽燐羽・花海佑芽</b><div class="small">学園アイドルマスター</div></div><div class="idol"><b>幽谷霧子</b><div class="small">シャイニーカラーズ</div></div><div class="idol"><b>白石紬</b><div class="small">ミリオンライブ！</div></div></div>
+<p class="small" data-manual data-label="アイマスの説明（改行自由）">アイドルマスターシリーズはずっと大切にしている作品です。</p>
+</div>
+<div class="heartline">♡</div>
+<div class="section-label">Contents ♡</div>
+<div class="chips"><span class="chip">エリオスR</span><span class="chip">アイドルマスター</span><span class="chip">東方Project</span><span class="chip">18TRIP</span><span class="chip">バンドリ！</span><span class="chip">VS AMBIVALENZ</span><span class="chip">B-PROJECT</span><span class="chip">アイナナ</span><span class="chip">ワールドトリガー</span><span class="chip">アイカツ！</span><span class="chip">プリパラ</span><span class="chip">オトカドール</span><span class="chip">乙女ゲーム</span><span class="chip">少女漫画</span><span class="chip">商業NL</span></div>
+<p class="small">幅広いジャンルに触れています。アイマス・東方Projectは特に思い入れのあるコンテンツです。</p>
+<details id="oshi"><summary>各界隈の推し</summary><ul id="branches" role="list"></ul><div id="oshiNote" hidden></div></details>
+<div class="heartline">♡</div>
+<div class="section-label">Music ♡</div>
+<p data-music data-fit>楽曲・音楽に触れることが本当に好きです。</p>
+<div class="chips"><span class="chip">Future Bass</span><span class="chip">Gothic Hardcore</span><span class="chip">Artcore</span><span class="chip">同人音楽</span><span class="chip">音ゲー曲</span></div>
+<p data-music data-fit class="small">上海アリス幻樂団 / Moe Shop / Yunomi / Neko Hacker / Feryquitous / Camellia / Laur / Team Grimoire</p>
+</section>
+<section class="panel" id="attention" role="tabpanel" aria-labelledby="tab-attention" hidden>
+<h2>Attention</h2><div class="sub">ご縁を結ぶ前に</div>
+<p>お互いに心地よく過ごせるよう、価値観の合う方と仲良くできたら嬉しいです。</p>
+<div class="heartline" aria-hidden="true">♡</div>
+<div class="box"><h3>お迎えについて</h3><ul>
+<li>声優・俳優＝キャラクターという考えをお持ちの方</li>
+<li>AI生成イラストを使用・公開される方</li>
+<li>義務教育を終えていない方</li>
+<li data-field="attention-11">フェイスの腐向け作品を頻繁に流す方</li>
+<li data-field="attention-12">🌈🕒を本命とされている方</li>
+</ul><p class="small">上記に該当する方とのご縁は遠慮しています。</p></div>
+</section>
+<section class="panel" id="home" aria-label="ホーム"><button id="enter" aria-label="Attentionへ進む"><span>Home</span><small>♡　tap to enter　♡</small></button></section>
+<section class="panel" id="ff" role="tabpanel" aria-labelledby="tab-ff" hidden>
+<h2 data-field="ff-0">FF</h2>
+<div class="sub" data-field="ff-1">夢垢で各一のお約束をしている方</div>
+<h3 data-field="ff-2">エリオスライジングヒーローズ</h3>
+<p id="roster" data-field="ff-3" data-label="同界隈の各一（改行または ／ で区切る）">ウィル・スプラウト ／ オスカー・ベイル ／ マリオン・ブライス ／ キース・マックス ／ ディノ・アルバーニ ／ グレイ・リヴァース ／ アッシュ・オルブライト ／ セイジ・スカイフォール ／ ニコ ／ ジュード・アレス ／ ジャクリーン ／ シン ／ リヒト ／ カイ・ラインハート</p>
+<details id="each"><summary>他界隈の各一</summary><div class="note"></div><ul id="pairs" role="list"></ul><div class="note"></div></details>
+<div class="heartline">♡</div>
+<div id="thanks"><h3 data-field="ff-8">Special Thanks</h3>
+<p class="friends" data-field="ff-9" data-label="スペサンのお名前・絵文字">🌱　🦔　❄️　🌹　🍕　🍗🍩</p>
+<p data-field="ff-10" data-label="スペサンのメッセージ">たくさんお世話になってます。
+いつもありがとう^..^ Ⳋ</p></div>
+</section></main>
+<footer class="footbar"><span class="page-count" id="page-count">1 / 5</span></footer>
+</div>
+</div>
+</div>
+</div>
+<button id="reopen" class="open-button" hidden>♡ Open profile</button>
+<script>const publishedValues={"about-1":"","love-2":"HELIOS RISING HEROES\nWEST Sector ROOKIE♡Faith Beams","love-3":"","other-20":"所詮音楽ギークなので媒体問わず音楽を聴くのが好きです(^_^)ノ\n最近は海外DJにハマっている","love-4":"","love-6":"同担拒否はありません！同担大好きです\nただフェイスを相手とする半自己投影のコテキャがいます、\nこの垢でお話はしませんがコテをアイコンにしたりコテ単体のお話はたまにします！\n夢発言が気にならない方のみ繋がれたら嬉しいです；；","love-5":"外見も内面も、挫折を経験してもなお向き合うことから逃げない彼の真っ直ぐさも、彼を構成する全てに惹かれています。\nFaithという名の通り強い信念を持つ彼のことをヒーローとしても、一人の男性としても特別な感情を抱えています^т⩊т^\nどうしようもないくらいに彼のことが好きです","position":"100","love-0":"lover","love-1":"","about-2":"趣味に関する金銭面は自立済です\n後述する彼と可愛いものがだーーいすき！です！好きなものがたくさん(^_^)ノ\n通話と茶しばきが好き！関東ならどこでも行きます✈️\n1度結んだ縁は大切にしたいと思っているので滅多なことがない限り私の方から縁を切ることはないです\nただ、離縁をした人とは二度と関わりたくないと思っているため復縁は一律❌です；；","love-16":"言わば人生コンテンツです！履修をしてもらえるのはすっごく嬉しいですが下手に触れられるのがめちゃめちゃ嫌いです(T_T)\n学マスのことをアイマスだと思ってないので学のみPはアイマスPって名乗らないでください！（思想強）\n765AS、ミリ、Mはほんのり齧ってる程度、美希紬百々人がすき","love-10":"","love-11":"","love-14":"","love-15":"","attention-1":"","attention-2":"","attention-3":"","attention-4":"声優・俳優＝キャラクター思考","attention-12":"🌈🕒を本命とされている方※","attention-7":"上記に該当する方とのご縁は遠慮しています。\n※以前こちらの界隈の方と大きなトラブルがあった為の自衛です。他意はありません。","attention-11":"後述する彼の腐向け作品を頻繁に流す方","about-4":"o20／♀︎／社会人／関東","about-5":"","about-3":"","about-8":"","ff-1":"1部除き各1配慮は夢垢のみ\n一言言っていただければ全sns共通で各一配慮します！","ff-2":"同界隈","ff-9":"ウィル・スプラウト✧m　オスカー・ベイル✧i\nディノ・アルバーニ✧m　シン✧y\n朔間凛月✧y　百目鬼潜✧y　壱川春日✧k\n鷹夜スバル✧w　空みお✧m　トントン✧r","ff-10":"たっくさんお世話になってます！\nガチでありがとう(b･ω･)b","other-100":"i7／18tr／OA!／stmy／brmy／Bプロ／mhyk\nウマ娘／バンドリ／花騎士／ブルアカ\nRe:ステージ／ワールドダイスター／東方Project\naopl!?／ALNST／おんせんし／GraySheep\nVS AMBIVALENZ／J事務所(ST、TWiiNE)\nアイカツ／オトカド／プリパラ／プリマジ／リルぷりっ\n桜蘭高校ホスト部／着せ恋／桃源暗鬼／ワールドトリガー\nレイトン教授／少女漫画／商業NL／zeta(四飼)\nKUROMI／Lloromannic／BaoBaoPuPu／GANADI","other-101":"text","other-102":"Moe Shop／YUC'e／Android52／Snail's House\n好きジャンルはFuture bass、Gothic hardcore\n特にモエショさんはdjイベに足を運ぶくらい好きです","other-103":"text","love-500":"11","other-500":"12","other-18":"上述したもの以外にもお話できるジャンルは多々あります\n東方、J事務所、ビバレンは思想強めです！","ff-500":"12","other-26":"同人音楽もすきです！星名優子、仲村芽衣子(gift)、Risa Yuzukiなど\n1番好きなのは薄明生徒会のるるちゃん(@rull0ll)です📨♡","about-500":"12","about-6":"","love-8":"シンデレラガールズ♥一ノ瀬志希\nシャイニーカラーズ♥幽谷霧子","love-9":"","love-12":"","love-13":"","other-599":"1","ff-20":"他界隈の各一","ff-21":"XlamVは一律各1配慮していません！代わりに懇意にさせていただいてる子の人数のみ載せています；；\nSUBARU(2) ISSEI(3) JINTARO(1)\nNAGOMU(2) 39YEAH↗(3) AUGURI(1) LION(2)\nSUBARUのみ、大切にしたい子がいるので新規でのご縁は求めていません！","ff-22":"空みお／葉月シオン／稀菫レイ／菊龍かず／不動裏ひろみ／宝栄リアム\n\n宇京真央／環野揺／壱川春日／麻波麗／朝霧司／東海林広樹／花澤聖騎士／ランカ・マンク／シャン・ロゼリスト\n\n大黒可不可／輝矢宗氏／畔川幾成／百目鬼潜\n\n月永レオ／朱桜司／朔間凛月／守沢千秋／高峯翠／天祥院英智／滝維吹／小鹿ジュイス\n\nエース・トラッポラ／トレイ・クローバー／レオナ・キングスカラー／ベレン・クライアン／東雲彰人／神代類／六弥ナギ／釈村帝人／寺光唯月／バッツマン／浅倉正義／鳴上蒼葉／闇堂四季／篠原理希／貴志礼世\n\n糸師冴／二子一揮／染岡竜吾／伊武深司／三輪秀次／加州清光／篭手切江／面影／ソニック・ザ・ヘッジホッグ／シャドウ・ザ・ヘッジホッグ／東雲蓮／一ノ瀬奏斗／山田ハジメ／九条和也\n\n佐久間まゆ／花園百々人／西城樹里／鈴木羽那／秦谷美鈴\n\n国木田花丸／天王寺璃奈\n\n増田俊樹／熊谷俊輝／吉田仁人／杢代和人／武藤潤／吉澤要人\n\nぺいんと／らっだぁ／ゾム／トントン／パランパ18\n\n卯月コウ／榊ネス／ロビュスト・ファクトゥール","ff-23":"各1≠FF数","other-598":"飄々としている黒髪の本命童貞と紫系ツンデレ意地っ張り猫ちゃんがすきですo(^_^)o←男の趣味が悪い自覚は、ある","other-600":"アイドリッシュセブン","other-601":"四葉環","other-602":"18TRIP","other-603":"叢雲添","other-604":"ALIEN STAGE","other-605":"IVAN、SUA","other-606":"オンエア！","other-607":"櫻井百瀬","other-608":"学園アイドルマスター","other-609":"賀陽燐羽\n実装派が嫌いなので好きの共有できません！今いちばんアツい","other-610":"着せ恋","other-611":"乾紗寿叶","other-612":"SixTONES","other-613":"松村北斗","other-614":"東方Project","other-615":"姫海棠はたて","other-616":"TWiiNE","other-617":"藤井流星\n5派とはなかよくできません","other-618":"桃源暗鬼","other-619":"桃条春","other-620":"BanG Dream!","other-621":"豊川祥子、琴平凪","other-622":"B-Project","other-623":"愛染健十","other-624":"ブレイクマイケース","other-625":"樋宮明星\n元カレです！","other-626":"ワールドトリガー","other-627":"隠岐孝二","attention-500":"12"};
+const $=id=>document.getElementById(id);
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches && $('desktop').animate){
+ $('desktop').animate([{opacity:0,transform:'translateY(14px) scale(.965)'},{opacity:1,transform:'translateY(-2px) scale(1.003)',offset:.8},{opacity:1,transform:'none'}],{duration:480,delay:945,easing:'ease-out',fill:'backwards'});
+}
+const tabs=[$('goHome'),...document.querySelectorAll('[role=tab]')], pages=['home',...tabs.slice(1).map(t=>t.dataset.page)];
+let active=0;
+function select(i,{hash=true,focus=false}={}){
+ if(i<0||i>=tabs.length)return;
+ active=i;document.body.classList.toggle('landing',i===0);
+ tabs.forEach((t,j)=>{
+  const on=j===i;if(j===0)t.setAttribute('aria-current',on?'page':'false');else{t.setAttribute('aria-selected',String(on));t.tabIndex=on||(!i&&j===1)?0:-1;}$(pages[j]).hidden=!on;
+ });
+ $('location').textContent='♡ / '+pages[i];
+ $('page-count').textContent=(i+1)+' / '+pages.length;
+ $('back').disabled=i===0;$('next').disabled=i===pages.length-1;
+ if(hash&&location.hash!=='#'+pages[i])history.replaceState(null,'','#'+pages[i]);
+ if(focus)tabs[i].focus();
+}
+tabs.forEach((t,i)=>{if(!i)return;t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{const keys={ArrowRight:i===5?1:i+1,ArrowLeft:i===1?5:i-1,Home:1,End:tabs.length-1};if(e.key in keys){e.preventDefault();select(keys[e.key],{focus:true});}})});
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();select(pages.indexOf(a.dataset.jump));}));
+$('back').onclick=()=>select(active-1);$('next').onclick=()=>select(active+1);
+const fromHash=()=>{const i=pages.indexOf(location.hash.slice(1));select(i<0?0:i,{hash:false})};
+addEventListener('hashchange',fromHash);fromHash();
+$('min').onclick=()=>{const min=$('window').classList.toggle('compact');$('min').textContent=min?'+':'−';$('min').setAttribute('aria-label',min?'元の大きさに戻す':'最小化')};
+$('max').onclick=()=>{const on=$('desktop').classList.toggle('expanded');$('window').classList.remove('compact');$('min').textContent='−';$('min').setAttribute('aria-label','最小化');$('max').textContent=on?'▣':'□';$('max').setAttribute('aria-label',on?'元の幅に戻す':'ウィンドウの拡大')};
+$('close').onclick=()=>{$('desktop').hidden=true;$('reopen').hidden=false;$('reopen').focus()};
+$('reopen').onclick=()=>{$('desktop').hidden=false;$('reopen').hidden=true;$('window').classList.remove('compact');$('min').textContent='−';$('min').setAttribute('aria-label','最小化');$('min').focus()};
+const entries=[];
+function register(el,key,label,attr='textContent'){
+ entries.push({el,key,label,attr,original:el[attr]});
+}
+document.querySelector('.content').onclick=()=>{if(!active)select(1)};
+let draft='',position=14;
+function previewPicture(el){
+ el.src='banner.jpg';el.style.objectPosition='50% '+position+'%';
+}
+for(const page of pages){
+ const root=$(page);
+ let n=0, idolIndex=7;
+ for(const el of root.querySelectorAll('h2,h3,p,dd,li,.sub,.english,.section-label,.chip,.idol b,.idol .small,a strong,a small,a')){
+  if(el.matches('a')){
+   if(!el.children.length)register(el,'eachName','リンク名');
+   register(el,'eachUrl','リンク先URL','href');continue;
+  }
+  register(el,el.dataset.field||(el.closest('#imas')?'love-'+idolIndex++:page+'-'+n++),el.dataset.label|| (el.matches('h2,h3,.section-label')?'見出し':el.matches('.chip')?'タグ':el.matches('dd')?el.previousElementSibling.textContent:el.matches('strong')?'リンク名':el.matches('small')?'リンクの説明':'文章'));
+ }
+}
+let values={},revision='',controls=[];
+const lists=[...document.querySelectorAll('#other .chips')].map((el,i)=>{
+ const legacy=entries.filter(e=>el.contains(e.el));
+ legacy.forEach(e=>e.legacy=true);if(i===1)el.dataset.music='';
+ return {el,legacy,title:['Contents','Music'][i],key:'other-'+(100+i*2),mode:'other-'+(101+i*2)}
+});
+function listValue(g){
+ return values[g.key]??g.legacy.map(e=>values[e.key]??e.original).filter(Boolean).join(' ／ ');
+}
+const wordBreaks=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'word'}):null;
+const musicNotes=document.querySelectorAll('[data-fit]');
+function fitNote(note){
+ const span=note.firstElementChild;
+ if(!span||!note.clientWidth)return;
+ const limit=note.clientWidth-2;
+ const base=parseFloat(getComputedStyle(note).fontSize);
+ span.style.whiteSpace='pre';
+ span.style.removeProperty('--music-size');
+ let size=base;
+ while(size>9 && span.getBoundingClientRect().width>limit){
+  size=Math.max(9,size-.25);
+  span.style.setProperty('--music-size',size+'px');
+ }
+ span.style.whiteSpace='';
+}
+const noteObserver=new ResizeObserver(entries=>entries.forEach(e=>fitNote(e.target)));
+musicNotes.forEach(note=>noteObserver.observe(note));
+document.fonts.ready.then(()=>musicNotes.forEach(fitNote));
+document.fonts.addEventListener('loadingdone',()=>musicNotes.forEach(fitNote));
+function flowText(el,value){
+ if(el.hasAttribute("data-manual")){el.textContent=value;return}
+ if(el.hasAttribute('data-music')){
+  if(el.hasAttribute("data-fit")){
+   const span=document.createElement('span');
+   span.textContent=value;
+   el.replaceChildren(span);
+   fitNote(el);
+  }else el.textContent=value;
+  return;
+ }
+ el.replaceChildren();
+ const part=t=>{const span=document.createElement('span');span.className='phrase';span.textContent=t;el.append(span)};
+ value.split('\n').forEach((line,i)=>{
+  if(i)el.append('\n');
+  if(!line)return;
+  if(el.matches('.idol b,.idol .small')){line.match(/[^・]+・?|・/g)?.forEach(part);return}
+  if(line.length<600 && /(?:\s+\/\s+|／)/.test(line)){
+   const chunks=line.match(/[^／]+?(?:\s+\/\s+|\s*／\s*|$)/g);
+   if(chunks&&chunks.join('')===line&&chunks.every(x=>x.length<36)){
+    chunks.forEach(part);return;
+   }
+  }
+  if(!wordBreaks||line.length>600){el.append(line);return}
+  const groups=[];
+  for(const {segment:t} of wordBreaks.segment(line)){
+   const prev=groups.at(-1)||'';
+   const attach=/^(?:[、。，．！？!?,.♡♥♪…」』）)ーっゃゅょ]|は$|が$|も$|に$|の$|へ$|を$|で$|と$|な$|だ$|です$|ます$|て$|から$|まで$|たり$|って$|ない$|し$|た$|ず$|れる$|られ$|いる$|い$|ください$|ので$|けど$|\s)/u.test(t);
+   if(prev&&(attach||/[「『（(・]$/.test(prev)||t==='・'||(/^[ァ-ヺー]+$/.test(t)&&/[ァ-ヺー]$/.test(prev))||(/^[a-zA-Z]/.test(t)&&/[a-zA-Z] $/.test(prev))))groups[groups.length-1]+=t;
+   else groups.push(t);
+  }
+  if(groups.length>1&&groups.at(-1).trim().length<=2){const end=groups.pop();groups[groups.length-1]+=end}
+  groups.forEach(part);
+ });
+}
+function renderList(el,mode,v){
+ el.replaceChildren();
+ el.className=mode==='text'?'freeText':'chips';
+ if(mode==='text')flowText(el,v);
+ else for(const name of v.split(/[／\n]+/).map(v=>v.trim()).filter(Boolean)){
+ const chip=document.createElement('span');chip.className='chip';chip.textContent=name;el.append(chip);
+ }
+ el.hidden=!el.textContent.trim();
+}
+function treeData(){
+ if(values['other-599']===undefined)return [['学園アイドルマスター','賀陽燐羽'],['ワールドトリガー','隠岐孝二'],['18TRIP','叢雲添']];
+ const rows=[];
+ for(let i=600;i<1000;i+=2)if(values['other-'+i])rows.push([values['other-'+i],values['other-'+(i+1)]||'']);
+ return rows;
+}
+function pairFields(){return [20,21,22,23].map(i=>[null,null,values['ff-'+i]])}
+function showPairs(){
+ const [title,before,list,after]=pairFields().map(f=>f[2]);
+ const tree=$('each'),root=$('pairs');
+ tree.querySelector('summary').textContent=title;
+ tree.querySelectorAll('.note').forEach((el,i)=>{el.textContent=i?after:before;el.hidden=!el.textContent.trim()});
+ root.replaceChildren();
+ for(const line of list.split('\n')){
+  const name=line.replace(/^\s*♥︎?\s*/,'').trim();
+  if(name){const li=document.createElement('li');li.textContent=name;root.append(li)}
+ }
+ tree.hidden=!title.trim()||!(list.trim()||before.trim()||after.trim());
+}
+function renderTree(){
+ const root=$('branches');
+ root.replaceChildren();
+ for(const [title,names] of treeData()){
+  const item=document.createElement('li');
+  item.textContent=title+'／'+names;
+  root.append(item);
+ }
+ const note=$('oshiNote');
+ note.textContent=values['other-598']??'';
+ note.hidden=!note.textContent.trim();
+ $('oshi').hidden=!root.childElementCount&&note.hidden;
+}
+function applySize(root,size){
+ root.classList.toggle('customSize',!!size);
+ root.style.setProperty('--copySize',size+'px');
+}
+function restoreSizes(){for(const page of pages)applySize($(page),Number(values[page+'-500'])||0)}
+const faithHeading='HELIOS RISING HEROES\nWEST Sector ROOKIE♡Faith Beams';
+function paint(){
+ renderTree();showPairs();
+ restoreSizes();
+ for(const g of lists)renderList(g.el,values[g.mode],listValue(g));
+ draft=values.picture||'';position=Number(values.position??14);previewPicture($('portrait'));
+ for(const e of entries){if(e.legacy)continue;
+ const v=values[e.key]??e.original;
+ if(e.attr==='href'){if(/^https?:\/\//i.test(v))e.el.href=v;continue}
+ if(e.el.closest('#love')){
+  const match=v===faithHeading;
+  e.el.classList.toggle('faithLines',match);
+  if(match){
+   const line=document.createElement('span');line.textContent=v;
+   e.el.replaceChildren(line);e.el.hidden=false;noteObserver.observe(e.el);fitNote(e.el);continue;
+  }
+  noteObserver.unobserve(e.el);
+ }
+ if(e.el.matches('p:not(#roster):not(.friends),li,.sub,.idol b,.idol .small'))flowText(e.el,v);else e.el.textContent=v;e.el.hidden=!v.trim();
+ if(e.el.id==='roster'){
+ const names=v.split(/[／/\n]+/).map(t=>t.trim()).filter(Boolean);
+ e.el.replaceChildren(...names.map(name=>{const span=document.createElement('span');span.textContent=name;return span}));
+ }
+ if(e.el.matches('dd'))e.el.parentElement.hidden=e.el.hidden;
+ if(e.el.matches('strong'))e.el.closest('a').hidden=e.el.hidden;
+ if(e.el.matches('.idol b'))e.el.parentElement.hidden=e.el.hidden;
+ }
+}
+values=publishedValues;paint();</script></body></html>
